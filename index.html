@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+  <meta name="theme-color" content="#080002">
+
+  <title>Happy Birthday Khyati | Need Motivation?</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Atmospheric background -->
+  <div class="world" aria-hidden="true">
+    <div class="ambient"></div>
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="world-grid"></div>
+  </div>
+
+  <canvas id="effects" aria-hidden="true"></canvas>
+
+  <!-- Birthday cursor -->
+  <div id="birthdayCursor" aria-hidden="true">
+    HAPPY BIRTHDAY KHYATI
+  </div>
+
+  <!-- Opening cinematic -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-line"></div>
+    <h1>HAPPY BIRTHDAY<br>KHYATI</h1>
+    <div class="intro-line"></div>
+  </div>
+
+  <!-- Main menu -->
+  <main id="menu">
+<a href="link1" class="home-page-link">
+  ‹ BACK TO HOME PAGE
+</a>
+    <header class="menu-heading">
+      <div class="eyebrow">
+        <span class="small-line"></span>
+        KHYATI • BIRTHDAY EDITION
+        <span class="small-line"></span>
+      </div>
+
+      <h1 class="main-title">NEED MOTIVATION?</h1>
+
+      <div class="heading-divider">
+        <span></span>
+        <i></i>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- Seven magical doors generated from configuration -->
+    <section id="doors" aria-label="Seven motivation doors"></section>
+
+    <footer class="menu-footer">
+      <span class="footer-diamond"></span>
+      CHOOSE YOUR DESTINY
+      <span class="footer-diamond"></span>
+    </footer>
+
+  </main>
+
+  <!-- Fullscreen motivation scene -->
+  <section id="experience" hidden aria-label="Motivation experience">
+
+    <div class="photo-stage">
+      <div class="photo-motion">
+        <img id="motivationPhoto" alt="Khyati's motivation">
+      </div>
+    </div>
+
+    <div class="photo-atmosphere" aria-hidden="true"></div>
+    <div class="photo-vignette" aria-hidden="true"></div>
+    <div id="lightPulse" aria-hidden="true"></div>
+
+    <!-- Minimal cinematic controls -->
+    <div class="experience-top">
+      <button id="backButton" class="cinematic-control">
+        <span class="control-symbol">‹</span>
+        BACK TO DOORS
+      </button>
+
+      <span id="currentNumber" class="current-number">
+        MOTIVATION 01
+      </span>
+    </div>
+
+    <div class="experience-bottom">
+
+      <div id="endMessage" hidden>
+        <span>END OF MOTIVATION</span>
+      </div>
+
+      <div class="control-row">
+
+        <button id="playPause" class="cinematic-control">
+          PAUSE
+        </button>
+
+        <button id="replayButton" class="cinematic-control">
+          REPLAY
+        </button>
+
+        <button id="muteButton" class="cinematic-control">
+          MUTE
+        </button>
+
+      </div>
+
+      <p id="audioStatus" role="status"></p>
+    </div>
+
+  </section>
+
+  <!-- One audio element: no overlapping audio -->
+  <audio id="audio" preload="metadata"></audio>
+
+  <!-- Cinematic transition overlay -->
+  <div id="transition" aria-hidden="true"></div>
+
+</body>
+</html>

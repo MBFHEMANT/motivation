@@ -1,0 +1,1141 @@
+/* =========================
+   GLOBAL DESIGN SYSTEM
+========================= */
+
+:root {
+  --black: #050002;
+  --red: #ff1538;
+  --crimson: #a60020;
+  --dark-red: #39000b;
+  --light-red: #ff7186;
+  --steel: #1b151a;
+  --text: #f5d9de;
+  --display: Impact, "Arial Narrow", sans-serif;
+  --body: "Arial", sans-serif;
+  --ease: cubic-bezier(.22,.75,.18,1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--black);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid #ff9aac;
+  outline-offset: 6px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body.scene-experience,
+body.scene-transition {
+  overflow: hidden;
+}
+
+/* =========================
+   ATMOSPHERIC WORLD
+========================= */
+
+.world {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%,
+      #43000d 0%, #180006 38%, #050002 75%);
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 38%,
+      rgba(160,0,30,.25), transparent 60%);
+}
+
+.fog {
+  position: absolute;
+  width: 140%;
+  height: 55%;
+  left: -20%;
+  bottom: -20%;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse at 35% 50%,
+      #8e001b 0%, transparent 45%),
+    radial-gradient(ellipse at 70% 65%,
+      #600015 0%, transparent 42%);
+  animation: fogDrift 14s ease-in-out infinite alternate;
+}
+
+.fog-two {
+  bottom: 35%;
+  opacity: .15;
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+
+.world-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .08;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 99px,
+      #d40027 100px,
+      transparent 101px 200px
+    );
+  mask-image: linear-gradient(transparent, black);
+}
+
+@keyframes fogDrift {
+  from { transform: translateX(-5%) scale(1); }
+  to { transform: translateX(5%) scale(1.12); }
+}
+
+#effects {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: #070002;
+  pointer-events: none;
+  animation: introExit 1.8s forwards;
+}
+
+#intro h1 {
+  margin: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(3.2rem, 9vw, 9rem);
+  line-height: .92;
+  letter-spacing: .035em;
+  color: #ff294a;
+  text-shadow:
+    0 0 15px #ff002b,
+    0 0 45px #b00024,
+    0 0 100px #85001a;
+  animation: introTitle 1.5s var(--ease) both;
+}
+
+.intro-line {
+  width: min(65vw, 550px);
+  height: 1px;
+  background: linear-gradient(
+    90deg, transparent, #ff1741, transparent
+  );
+  box-shadow: 0 0 15px #ff1741;
+}
+
+@keyframes introTitle {
+  0% {
+    opacity: 0;
+    transform: scale(1.12);
+    filter: brightness(.4);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(.98);
+  }
+}
+
+@keyframes introExit {
+  0%, 72% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* =========================
+   BIRTHDAY CURSOR
+========================= */
+
+#birthdayCursor {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 25;
+  pointer-events: none;
+  font-family: var(--display);
+  font-size: clamp(.85rem, 1.35vw, 1.2rem);
+  letter-spacing: .08em;
+  white-space: nowrap;
+  color: #ff4964;
+  text-shadow:
+    0 0 6px #ff0030,
+    0 0 16px #ff0030,
+    0 0 28px #a90020;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+#birthdayCursor.visible {
+  opacity: 1;
+}
+
+body.scene-experience #birthdayCursor,
+body.scene-transition #birthdayCursor {
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  #birthdayCursor {
+    top: auto !important;
+    bottom: 12px;
+    left: 50% !important;
+    font-size: .8rem;
+    animation: mobileBirthday 3s ease-in-out infinite;
+  }
+}
+
+@keyframes mobileBirthday {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+/* =========================
+   MAIN MENU
+========================= */
+
+#menu {
+  position: relative;
+  z-index: 2;
+  width: min(1600px, 100%);
+  margin: 0 auto;
+  padding: clamp(40px, 7vh, 90px) 3vw 70px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.menu-heading {
+  text-align: center;
+  margin-bottom: clamp(30px, 5vh, 65px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(.65rem, 1.2vw, .9rem);
+  letter-spacing: .27em;
+  color: #c98c98;
+  font-weight: 700;
+}
+
+.small-line {
+  width: clamp(15px, 4vw, 65px);
+  height: 1px;
+  background: #b81734;
+}
+
+.main-title {
+  margin: 15px 0 8px;
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 8vw, 9rem);
+  line-height: .98;
+  letter-spacing: .025em;
+  color: #ff284b;
+  background: linear-gradient(
+    180deg,
+    #ffb2bc 0%,
+    #ff3855 25%,
+    #e0002b 54%,
+    #ff5d72 75%,
+    #a50020 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255,0,45,.45));
+}
+
+.heading-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.heading-divider span {
+  width: min(18vw, 200px);
+  height: 1px;
+  background: linear-gradient(
+    90deg, transparent, #e60032
+  );
+}
+
+.heading-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.heading-divider i,
+.footer-diamond {
+  width: 8px;
+  height: 8px;
+  background: #ff2447;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px #ff002b;
+}
+
+/* =========================
+   DOOR HALL
+========================= */
+
+#doors {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(7px, 1.2vw, 22px);
+  perspective: 1000px;
+  padding: 15px 0 25px;
+}
+
+.door {
+  --accent: #ff163d;
+  --shape: polygon(
+    0 100%, 0 12%, 15% 3%, 50% 0,
+    85% 3%, 100% 12%, 100% 100%
+  );
+
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  perspective: 850px;
+  isolation: isolate;
+  transition: transform .4s var(--ease), opacity .5s;
+}
+
+.door:hover,
+.door:focus-visible {
+  transform: translateY(-7px);
+}
+
+.door-arch {
+  position: relative;
+  width: 100%;
+  aspect-ratio:  .52;
+  filter: drop-shadow(0 0 9px rgba(255,0,45,.25));
+}
+
+.door-frame {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--shape);
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 8px,
+      rgba(255,255,255,.045) 9px,
+      transparent 10px 18px
+    ),
+    linear-gradient(
+      110deg,
+      #5a454b,
+      #1a1016 12%,
+      #080508 25%,
+      #7a343f 48%,
+      #160b10 70%,
+      #4b2932 90%,
+      #12070b
+    );
+  box-shadow: inset 0 0 18px #000;
+}
+
+.door-inner {
+  position: absolute;
+  inset: 4.5% 7% 1%;
+  clip-path: var(--shape);
+  background:
+    radial-gradient(ellipse at 50% 60%,
+      #ff1845, #7c001a 42%, #160007 85%);
+}
+
+.door-portal {
+  position: absolute;
+  inset: 4.5% 7% 1%;
+  clip-path: var(--shape);
+  background:
+    repeating-conic-gradient(
+      from 20deg at 50% 50%,
+      #ff2b4d 0deg 8deg,
+      #5d0017 9deg 20deg
+    );
+  opacity: .45;
+}
+
+.door-leaf {
+  position: absolute;
+  inset: 4.5% 7% 1%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.05s var(--ease);
+  clip-path: var(--shape);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 13px,
+      rgba(255,255,255,.035) 14px,
+      transparent 15px 30px
+    ),
+    linear-gradient(
+      105deg,
+      #070507,
+      #34272d 12%,
+      #171217 28%,
+      #100c10 65%,
+      #35232a 92%,
+      #090609
+    );
+  box-shadow:
+    inset 0 0 0 2px #070407,
+    inset 0 0 18px #000;
+}
+
+.door-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 4% 7% 3%;
+  clip-path: var(--shape);
+  border: 1px solid #8a4350;
+  background: linear-gradient(
+    120deg,
+    rgba(255,30,65,.13),
+    transparent 45%
+  );
+}
+
+.door-leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255,80,110,.15) 50%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.door:hover .door-leaf::after {
+  opacity: 1;
+}
+
+.door-edge {
+  position: absolute;
+  inset: 5% 8% 2%;
+  clip-path: var(--shape);
+  border: 2px solid var(--accent);
+  opacity: .48;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px var(--accent));
+}
+
+.door-panel {
+  position: absolute;
+  inset: 18% 17% 13%;
+  border: 3px ridge #423039;
+  background:
+    linear-gradient(145deg, #100b10, #241920 55%, #090608);
+  box-shadow:
+    inset 0 0 12px #000,
+    2px 3px 5px #000;
+}
+
+.door-rune {
+  position: absolute;
+  left: 50%;
+  top: 37%;
+  width: 40%;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  filter: drop-shadow(0 0 7px var(--accent));
+}
+
+.door-rune svg {
+  width: 100%;
+  display: block;
+}
+
+.door-number {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2.5vw, 3rem);
+  color: #ff516c;
+  text-shadow: 0 0 12px var(--accent);
+}
+
+.door-handle {
+  position: absolute;
+  right: 11%;
+  top: 63%;
+  width: 10%;
+  height: 9%;
+  border-radius: 50%;
+  border: 1px solid #8b737b;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #e6d6d8, #79636c 28%, #20141b 65%, #080407
+  );
+  box-shadow: 2px 3px 5px #000;
+}
+
+.door-hinge {
+  position: absolute;
+  left: 4%;
+  width: 8%;
+  height: 8%;
+  background: linear-gradient(90deg, #120a0e, #73505a, #160d12);
+  border: 1px solid #160c12;
+}
+
+.hinge-top { top: 23%; }
+.hinge-bottom { bottom: 19%; }
+
+.door-label {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--display);
+  font-size: clamp(.8rem, 1.4vw, 1.5rem);
+  letter-spacing: .055em;
+  color: #f0b4bf;
+  text-shadow: 0 0 10px #9d001e;
+}
+
+.door:hover .door-arch {
+  filter: drop-shadow(0 0 15px var(--accent));
+}
+
+.door:hover .door-edge {
+  opacity: 1;
+}
+
+.door:hover .door-rune {
+  animation: runePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes runePulse {
+  50% {
+    filter: drop-shadow(0 0 13px var(--accent));
+  }
+}
+
+/* =========================
+   SEVEN UNIQUE DOOR DESIGNS
+========================= */
+
+/* 01: Gothic cathedral */
+.door-1 {
+  --shape: polygon(
+    0 100%, 0 24%, 12% 12%, 50% 0,
+    88% 12%, 100% 24%, 100% 100%
+  );
+}
+
+.door-1 .door-panel {
+  clip-path: polygon(
+    0 100%, 0 20%, 50% 0, 100% 20%, 100% 100%
+  );
+}
+
+.door-1 .door-rune {
+  width: 48%;
+}
+
+/* 02: Industrial vault */
+.door-2 {
+  --accent: #ff334b;
+  --shape: polygon(
+    0 100%, 0 8%, 10% 0, 90% 0,
+    100% 8%, 100% 100%
+  );
+}
+
+.door-2 .door-panel {
+  inset: 16% 12% 12%;
+  border: 5px ridge #59404a;
+  background:
+    repeating-linear-gradient(
+      0deg, #140c12 0 17px, #35252d 18px 20px
+    );
+}
+
+.door-2 .door-rune {
+  top: 43%;
+  width: 52%;
+}
+
+/* 03: Demonic gate */
+.door-3 {
+  --accent: #ff003b;
+  --shape: polygon(
+    0 100%, 0 17%, 10% 22%, 15% 5%,
+    34% 12%, 50% 0, 66% 12%, 85% 5%,
+    90% 22%, 100% 17%, 100% 100%
+  );
+}
+
+.door-3 .door-panel {
+  transform: rotate(0deg);
+  clip-path: polygon(
+    0 100%, 0 15%, 50% 0, 100% 15%, 100% 100%
+  );
+  background:
+    linear-gradient(135deg, #3b0817, #0c0408 65%);
+}
+
+.door-3 .door-rune {
+  width: 55%;
+}
+
+/* 04: Ancient temple */
+.door-4 {
+  --shape: polygon(
+    0 100%, 0 5%, 15% 5%, 15% 0,
+    85% 0, 85% 5%, 100% 5%, 100% 100%
+  );
+}
+
+.door-4 .door-panel {
+  inset: 15% 13% 10%;
+  border: 5px double #62404a;
+  background:
+    repeating-linear-gradient(
+      45deg, #160d12 0 10px, #2e1c25 11px 13px
+    );
+}
+
+.door-4 .door-rune {
+  top: 33%;
+}
+
+/* 05: Energy portal */
+.door-5 {
+  --accent: #ff4b68;
+  --shape: polygon(
+    0 100%, 0 12%, 20% 0, 80% 0,
+    100% 12%, 100% 100%
+  );
+}
+
+.door-5 .door-panel {
+  inset: 15% 14% 12%;
+  border: 2px solid #f42b51;
+  background:
+    repeating-linear-gradient(
+      90deg, #160a12 0 12px, #45202f 13px 15px
+    );
+}
+
+.door-5 .door-edge {
+  border-width: 3px;
+  opacity: .85;
+}
+
+/* 06: Royal black-metal */
+.door-6 {
+  --accent: #ff264b;
+  --shape: polygon(
+    0 100%, 0 18%, 8% 8%, 25% 2%,
+    50% 0, 75% 2%, 92% 8%, 100% 18%,
+    100% 100%
+  );
+}
+
+.door-6 .door-panel {
+  border: 5px double #71535a;
+  inset: 17% 13% 10%;
+  background:
+    repeating-linear-gradient(
+      45deg, #1a1015 0 15px, #33212a 16px 18px
+    );
+}
+
+.door-6 .door-rune {
+  width: 52%;
+}
+
+/* 07: Final boss */
+.door-7 {
+  --accent: #ff002f;
+  --shape: polygon(
+    0 100%, 0 19%, 10% 19%, 10% 8%,
+    30% 8%, 50% 0, 70% 8%, 90% 8%,
+    90% 19%, 100% 19%, 100% 100%
+  );
+}
+
+.door-7 .door-panel {
+  inset: 14% 12% 10%;
+  border: 4px ridge #60303e;
+  background:
+    radial-gradient(ellipse at 50% 35%,
+      #5e0a20, #10070d 65%);
+}
+
+.door-7 .door-rune {
+  width: 58%;
+  top: 35%;
+}
+
+.door-7 .door-arch {
+  filter: drop-shadow(0 0 12px #a50025);
+}
+
+/* =========================
+   DOOR OPENING
+========================= */
+
+#doors.has-selection .door:not(.selected) {
+  opacity: .16;
+}
+
+.door.selected {
+  z-index: 10;
+}
+
+.door.selected .door-leaf {
+  transform: rotateY(-112deg);
+}
+
+.door.selected .door-portal {
+  opacity: 1;
+  animation: portalGlow .8s ease-in-out infinite alternate;
+}
+
+.door.selected .door-arch {
+  filter: drop-shadow(0 0 22px var(--accent));
+}
+
+@keyframes portalGlow {
+  to { filter: brightness(1.8); }
+}
+
+.menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: .72rem;
+  letter-spacing: .24em;
+  color: #bd8592;
+}
+
+.footer-diamond {
+  width: 5px;
+  height: 5px;
+}
+
+/* =========================
+   FULLSCREEN PHOTO EXPERIENCE
+========================= */
+
+#experience {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  background: #050002;
+  --beat: 0;
+}
+
+.photo-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo-motion {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: photoMove 12s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+#motivationPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes photoMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.055); }
+}
+
+.photo-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 80%,
+      rgba(255,0,40,.3), transparent 42%),
+    radial-gradient(ellipse at 100% 20%,
+      rgba(255,0,40,.25), transparent 40%);
+  animation: photoLight 4s ease-in-out infinite alternate;
+}
+
+.photo-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.65),
+      transparent 20%,
+      transparent 75%,
+      rgba(0,0,0,.75)
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 45%,
+      rgba(10,0,4,.65) 100%
+    );
+}
+
+#lightPulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 28%,
+      rgba(255,0,40,.7) 100%
+    );
+  opacity: 0;
+}
+
+@keyframes photoLight {
+  from { opacity: .25; }
+  to { opacity: .85; }
+}
+
+#experience.paused .photo-motion,
+#experience.paused .photo-atmosphere {
+  animation-play-state: paused;
+}
+
+/* =========================
+   CINEMATIC CONTROLS
+========================= */
+
+.experience-top,
+.experience-bottom {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px clamp(16px, 4vw, 60px);
+}
+
+.experience-top {
+  top: 0;
+  justify-content: space-between;
+}
+
+.experience-bottom {
+  bottom: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.control-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cinematic-control {
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 1px solid rgba(255,65,96,.45);
+  background: rgba(15,0,6,.72);
+  color: #ffd1da;
+  font-family: var(--display);
+  font-size: .95rem;
+  letter-spacing: .09em;
+  clip-path: polygon(
+    8px 0, 100% 0, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 0 100%, 0 8px
+  );
+  transition: background .2s, color .2s;
+}
+
+.cinematic-control:hover {
+  background: #680017;
+  color: white;
+}
+
+.control-symbol {
+  font-size: 1.5rem;
+  line-height: .7;
+  vertical-align: middle;
+}
+
+.current-number,
+#endMessage {
+  font-family: var(--display);
+  color: #ff8297;
+  letter-spacing: .15em;
+  text-shadow: 0 0 12px #a90022;
+}
+
+#audioStatus {
+  margin: 0;
+  font-size: .85rem;
+  text-align: center;
+  color: #ffd3dc;
+}
+
+#audioStatus:empty {
+  display: none;
+}
+
+#endMessage {
+  font-size: clamp(1.3rem, 3vw, 2.5rem);
+}
+
+/* =========================
+   TRANSITION OVERLAY
+========================= */
+
+#transition {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at center,
+      #ff6680, #d4002d 25%, #43000d 65%, #080002);
+}
+
+#transition.active {
+  animation: portalTransition 1.65s var(--ease) both;
+}
+
+@keyframes portalTransition {
+  0%, 45% { opacity: 0; }
+  72% { opacity: .95; }
+  100% { opacity: 0; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (min-width: 1100px) {
+  .door-4 {
+    transform: translateY(-18px);
+  }
+
+  .door-4:hover {
+    transform: translateY(-25px);
+  }
+}
+
+@media (max-width: 900px) {
+  #doors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 15px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .door-label {
+    font-size: 1.1rem;
+  }
+
+  .door-number {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  #menu {
+    padding: 38px 16px 65px;
+    justify-content: flex-start;
+  }
+
+  .menu-heading {
+    margin-bottom: 24px;
+  }
+
+  .main-title {
+    font-size: clamp(3.1rem, 12vw, 5rem);
+    line-height: .94;
+    margin: 18px 0 12px;
+  }
+
+  .eyebrow {
+    font-size: .65rem;
+    letter-spacing: .17em;
+  }
+
+  #doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 18px;
+    padding: 8px 0;
+  }
+
+  .door:last-child {
+    grid-column: 1 / -1;
+    width: 48%;
+    justify-self: center;
+  }
+
+  .door-label {
+    font-size: 1.2rem;
+    margin-top: 10px;
+  }
+
+  .door-number {
+    font-size: 1.8rem;
+  }
+
+  .experience-top {
+    padding: 14px;
+  }
+
+  .experience-bottom {
+    padding: 16px 12px 25px;
+  }
+
+  .current-number {
+    font-size: .75rem;
+    letter-spacing: .06em;
+  }
+
+  .cinematic-control {
+    padding: 10px 12px;
+    font-size: .8rem;
+  }
+
+  #motivationPhoto {
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* =========================
+   BACK TO HOME PAGE
+========================= */
+
+.home-page-link {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 10px 16px;
+
+  border: 1px solid rgba(255, 65, 96, .55);
+  background: rgba(15, 0, 6, .8);
+  color: #ffd1da;
+
+  font-family: var(--display);
+  font-size: .9rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+
+  transition: background .2s, color .2s;
+}
+
+.home-page-link:hover,
+.home-page-link:focus-visible {
+  background: #680017;
+  color: white;
+}
+
+.home-page-link:focus-visible {
+  outline: 2px solid #ff9aac;
+  outline-offset: 3px;
+}
